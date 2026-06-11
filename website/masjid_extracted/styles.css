@@ -1,0 +1,107 @@
+/* Masjid Al-Itisam — design tokens & global styles */
+
+:root {
+  /* Palette — earthy, grounded */
+  --c-olive: #5C6B3F;
+  --c-olive-dk: #3F4A2B;
+  --c-olive-lt: #8a9968;
+  --c-teal: #1F3A3D;
+  --c-teal-dk: #122426;
+  --c-teal-lt: #2f5559;
+  --c-sand: #E8DDC7;
+  --c-sand-dk: #d4c5a3;
+  --c-cream: #F5EFE3;
+  --c-cream-2: #FAF6EC;
+  --c-brass: #B89455;
+  --c-brass-lt: #d4b97a;
+  --c-ink: #1A1F1C;
+  --c-ink-2: #3a423b;
+  --c-muted: #6b7268;
+  --c-line: rgba(26, 31, 28, 0.08);
+  --c-line-2: rgba(26, 31, 28, 0.14);
+
+  /* Type */
+  --f-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-arabic: "Amiri", "Cormorant Garamond", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* Hide scrollbars within design canvas artboards (already done by canvas) */
+.app-shell { font-family: var(--f-body); color: var(--c-ink); background: var(--c-cream); }
+.app-shell h1, .app-shell h2, .app-shell h3 { font-family: var(--f-display); font-weight: 500; letter-spacing: -0.01em; line-height: 1.05; margin: 0; }
+.app-shell h1 { font-size: 96px; }
+.app-shell h2 { font-size: 56px; }
+.app-shell h3 { font-size: 28px; }
+.app-shell p { margin: 0; }
+
+/* Arabic / display flourish */
+.arabic { font-family: var(--f-arabic); font-weight: 400; }
+.eyebrow { font-family: var(--f-body); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-brass); }
+
+/* Geometric-pattern SVG used inline */
+
+/* Cinematic motion utility classes */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 148, 85, 0.5), 0 0 30px rgba(184, 148, 85, 0.15); }
+  50% { box-shadow: 0 0 0 8px rgba(184, 148, 85, 0), 0 0 50px rgba(184, 148, 85, 0.35); }
+}
+@keyframes slow-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes ken-burns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.08) translate(-1%, -1%); }
+}
+
+.fade-up { animation: fade-up 0.9s var(--ease-out) both; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  font-family: var(--f-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 999px;
+  transition: all 0.25s var(--ease-out);
+  text-decoration: none;
+}
+.btn-primary { background: var(--c-teal); color: var(--c-cream); }
+.btn-primary:hover { background: var(--c-teal-dk); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--c-cream); border: 1px solid rgba(245, 239, 227, 0.4); }
+.btn-ghost:hover { background: rgba(245, 239, 227, 0.1); border-color: rgba(245, 239, 227, 0.7); }
+.btn-brass { background: var(--c-brass); color: var(--c-cream); }
+.btn-brass:hover { background: var(--c-brass-lt); }

@@ -1,0 +1,159 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ──────────────────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'superadmin';
+    }
+
+    // ── Public collections (read-only) ────────────────────────────────────
+
+    match /announcements/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /events/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /gallery/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /jenazah/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Vendor Katering ───────────────────────────────────────────────────
+    match /vendor_katering/{vendorId} {
+      // Public can read active vendors only
+      // Admin can read all
+      // Self-registered vendor can read their own doc (uid field matches)
+      allow read: if resource.data.status == 'active'
+                  || isAdmin()
+                  || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      // Any signed-in user can create (self-registration)
+      allow create: if isSignedIn();
+
+      // Admin can update anything
+      // Vendor can only update their own doc, but CANNOT change status/komisyon/uid/email
+      allow update: if isAdmin()
+                    || (isSignedIn()
+                        && resource.data.uid == request.auth.uid
+                        && !request.resource.data.diff(resource.data)
+                            .affectedKeys()
+                            .hasAny(['status', 'komisyon', 'uid', 'email', 'createdAt']));
+
+      allow delete: if isAdmin();
+    }
+
+    // ── Sewaan Fasiliti ───────────────────────────────────────────────────
+    match /sewaan_fasiliti/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Sewaan Tempahan ───────────────────────────────────────────────────
+    match /sewaan_tempahan/{id} {
+      // Anyone can submit a booking
+      allow create: if true;
+
+      // Admin can read all
+      // Public can read confirmed bookings (for availability checking on /sewaan page)
+      // Vendor can read bookings where their vendorId is referenced
+      allow read: if isAdmin()
+                  || resource.data.status == 'disahkan'
+                  || (isSignedIn()
+                      && ('katering' in resource.data)
+                      && resource.data.katering != null
+                      && ('vendorId' in resource.data.katering)
+                      && exists(/databases/$(database)/documents/vendor_katering/$(resource.data.katering.vendorId))
+                      && get(/databases/$(database)/documents/vendor_katering/$(resource.data.katering.vendorId)).data.uid == request.auth.uid);
+
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── Kariah ────────────────────────────────────────────────────────────
+    match /kariah/{uid} {
+      // Kariah can only access their own document
+      allow read:   if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create: if isSignedIn() && request.auth.uid == uid;
+      allow update: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow delete: if isAdmin();
+    }
+
+    // ── Khairat Kematian ──────────────────────────────────────────────────
+    match /khairat_kematian/{uid} {
+      // Kariah can read their own record
+      allow read:  if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      // Writes only via Firebase Admin SDK (ToyyibPay callback server-side)
+      // Client-side writes are blocked — admin can still update via admin panel
+      allow write: if isAdmin();
+    }
+
+    // ── Admins ────────────────────────────────────────────────────────────
+    match /admins/{uid} {
+      // Any admin can read the admin list (to check roles)
+      allow read:  if isAdmin();
+      // Only superadmin can add/remove admins
+      allow write: if isSuperAdmin();
+    }
+
+    // ── Sukarelawan ───────────────────────────────────────────────────────
+    match /sukarelawan_slot/{id} {
+      allow read:  if true;
+      allow write: if isAdmin();
+    }
+
+    match /sukarelawan_daftar/{id} {
+      allow read:   if isAdmin();
+      allow create: if true;    // public can register as volunteer
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── Sumbangan / Keperluan ─────────────────────────────────────────────
+    match /keperluan/{id} {
+      allow read:  if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Khutbah ───────────────────────────────────────────────────────────
+    match /khutbah/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Aduan & Cadangan ──────────────────────────────────────────────────
+    match /aduan/{id} {
+      allow read:   if isAdmin();
+      allow create: if true;    // public can submit complaints
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+  }
+}

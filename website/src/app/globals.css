@@ -1,0 +1,395 @@
+/* ── Google Fonts — must be first ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    font-size: 18px;
+  }
+}
+
+/* ── Masjid Design Tokens ── */
+:root {
+  --c-olive:    #5C6B3F;
+  --c-olive-dk: #3F4A2B;
+  --c-olive-lt: #8a9968;
+  --c-teal:     #1F3A3D;
+  --c-teal-dk:  #122426;
+  --c-teal-lt:  #2f5559;
+  --c-sand:     #E8DDC7;
+  --c-sand-dk:  #d4c5a3;
+  --c-cream:    #F5EFE3;
+  --c-cream-2:  #FAF6EC;
+  --c-brass:    #B89455;
+  --c-brass-lt: #d4b97a;
+  --c-ink:      #1A1F1C;
+  --c-ink-2:    #3a423b;
+  --c-muted:    #6b7268;
+  --c-line:     rgba(26,31,28,0.08);
+  --c-line-2:   rgba(26,31,28,0.14);
+
+  --f-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --f-body:    "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-arabic:  "Amiri", "Cormorant Garamond", serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Animations ── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184,148,85,0.5), 0 0 30px rgba(184,148,85,0.15); }
+  50%       { box-shadow: 0 0 0 8px rgba(184,148,85,0), 0 0 50px rgba(184,148,85,0.35); }
+}
+@keyframes slow-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes ken-burns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.08) translate(-1%, -1%); }
+}
+
+/* ── Prevent background bleed on overscroll / rubber-band ──────
+   Both html and body use cream so zoom-out / bounce shows the same
+   colour as the page background, not the teal hero.
+─────────────────────────────────────────────────────────────── */
+html, body {
+  background-color: #F5EFE3; /* --c-cream */
+  overscroll-behavior: none;
+}
+
+/* ── Global responsive image / media defaults ── */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Public site base ── */
+.masjid-shell {
+  font-family: var(--f-body);
+  font-size: 1rem;
+  color: var(--c-ink);
+  background: var(--c-cream);
+}
+.masjid-shell h1, .masjid-shell h2, .masjid-shell h3 {
+  font-family: var(--f-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+.masjid-shell p { margin: 0; }
+.arabic  { font-family: var(--f-arabic); font-weight: 400; }
+.eyebrow {
+  font-family: var(--f-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-brass);
+}
+.fade-up { animation: fade-up 0.9s var(--ease-out) both; }
+
+/* Masjid buttons */
+.btn-masjid {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  font-family: var(--f-body);
+  font-size: 14px; font-weight: 500; letter-spacing: 0.01em;
+  border: none; border-radius: 999px;
+  transition: all 0.25s var(--ease-out);
+  cursor: pointer;
+}
+.btn-teal   { background: var(--c-teal);  color: var(--c-cream); }
+.btn-brass  { background: var(--c-brass); color: var(--c-cream); }
+.btn-ghost  {
+  background: transparent; color: var(--c-cream);
+  border: 1px solid rgba(245,239,227,0.4);
+}
+.btn-ghost:hover  { background: rgba(245,239,227,0.1); }
+.btn-brass:hover  { background: var(--c-brass-lt); }
+.btn-teal:hover   { background: var(--c-teal-lt); }
+
+/* ── Events section ── */
+.events-section      { background: var(--c-cream-2); padding: 56px 32px; }
+.events-header       { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+.events-arrows       { display: flex; align-items: center; gap: 10px; }
+.events-grid-desktop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.events-scroll-mobile { display: none; }
+
+/* ── Shared inner-page layout helpers ─────────────────────────
+   pg-hero  : teal header banner on all inner pages
+   pg-tabs  : filter / tab bar beneath the header
+   pg-body  : main content section
+   pg-2col  : two-column grid that stacks on mobile
+   pg-form2 : two-column form row that stacks on mobile
+──────────────────────────────────────────────────────────────── */
+.pg-hero  { position: relative; background: var(--c-teal-dk); color: var(--c-cream); padding: 120px 56px 80px; overflow: hidden; }
+.pg-tabs  { background: var(--c-cream-2); border-bottom: 1px solid var(--c-line); padding: 0 56px; }
+.pg-body  { padding: 60px 56px; }
+.pg-2col  { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.pg-2col-start { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: start; }
+.pg-form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+/* Waktu Solat */
+.solat-next-row    { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.solat-next-sep    { height: 60px; width: 1px; background: rgba(245,239,227,0.2); flex-shrink: 0; }
+.solat-prayer-row  { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-radius: 2; transition: all 0.3s; }
+.solat-prayer-name { font-family: var(--f-display); font-size: 30px; font-weight: 500; }
+.solat-prayer-time { font-family: var(--f-display); font-size: 44px; font-weight: 500; }
+.solat-arabic-tag  { /* decorative arabic in prayer row */ }
+
+/* Filter chips — scroll horizontally on mobile */
+.filter-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ── Mobile responsive ── */
+@media (max-width: 767px) {
+  .top-nav-root  { padding: 14px 20px !important; }
+  .top-nav-logo  { height: 64px !important; }
+  .top-nav-links { display: none !important; }
+  .top-nav-cta   { display: none !important; }
+  .top-nav-bell  { display: none !important; }
+  .hero-live     { display: none !important; }
+  .hero-countdown { display: none !important; }
+
+  /* ── Home hero section ── */
+  .hero-section { min-height: clamp(520px, 90vh, 820px) !important; }
+
+  /* ── Inner page headers ── */
+  .pg-hero  { padding: 96px 20px 48px !important; }
+  .pg-tabs  { padding: 0 16px !important; }
+  .pg-body  { padding: 36px 20px !important; }
+
+  /* ── Grids → single column (use !important so inline styles can be overridden) ── */
+  .pg-2col       { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .pg-2col-start { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .pg-form2      { grid-template-columns: 1fr !important; gap: 12px !important; }
+
+  /* ── Waktu Solat ── */
+  .solat-next-row   { gap: 14px; }
+  .solat-next-sep   { display: none; }
+  .solat-prayer-row { padding: 16px 18px; }
+  .solat-prayer-name{ font-size: 22px; }
+  .solat-prayer-time{ font-size: 34px; }
+  .solat-arabic-tag { display: none; }  /* hide Arabic calligraphy in row on mobile */
+
+  /* ── Filter chips — min 44px tap target + horizontally scrollable ── */
+  .filter-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .filter-chips::-webkit-scrollbar { display: none; }
+  .filter-chips button { min-height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+
+  /* ── View toggle buttons — 44px tap target ── */
+  .view-toggle button { min-height: 44px !important; }
+
+  /* ── Event navigation arrows — 44×44 tap target ── */
+  .events-arrows button { width: 44px !important; height: 44px !important; }
+
+  /* ── Map ── */
+  .pg-map { height: 240px !important; }
+
+  /* ── Tentang: hide decorative star ── */
+  .tentang-deco { display: none; }
+
+  /* Events — horizontal scroll-snap, 1 card at a time */
+  .events-section       { padding: 40px 0; }
+  .events-header        { padding: 0 20px; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  .events-arrows        { display: none; }
+  .events-grid-desktop  { display: none; }
+  .events-scroll-mobile {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 20px 16px;
+  }
+  .events-scroll-mobile::-webkit-scrollbar { display: none; }
+  .events-scroll-mobile > * {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* ── Jenazah death notice ── */
+  .jenazah-card   { flex-direction: column !important; padding: 24px 20px !important; gap: 20px !important; }
+  .jenazah-arabic { font-size: 26px !important; white-space: normal !important; }
+  .jenazah-sep    { display: none !important; }
+
+  /* ── Hadith of the day ── */
+  .hadith-arabic { font-size: clamp(28px, 8vw, 56px) !important; }
+  .hadith-quote  { font-size: clamp(18px, 4.5vw, 28px) !important; }
+
+  /* ── Footer ── */
+  .footer-root   { padding: 40px 20px 28px !important; }
+  .footer-bottom { flex-direction: column !important; gap: 16px !important; align-items: flex-start !important; }
+
+  /* ── Sewaan (booking) page ── */
+  .sewaan-step4   { grid-template-columns: 1fr !important; }
+  .sewaan-contact { padding: 40px 20px !important; }
+
+  /* ── Program detail page ── */
+  .prog-detail-hero    { padding: 80px 20px 32px !important; }
+  .prog-detail-content { padding: 20px 20px 48px !important; }
+  .prog-detail-grid    { grid-template-columns: 1fr !important; }
+
+  /* ── Admin sidebar — slide-in drawer on mobile ── */
+  .admin-burger        { display: flex !important; }
+  .admin-sidebar-close { display: flex !important; }
+  /* Sidebar: hidden off-screen by default; slides in when open */
+  .admin-sidebar       { transform: translateX(-100%); }
+  .admin-sidebar.admin-sidebar-open { transform: translateX(0); }
+  /* Main content: no left margin on mobile */
+  .admin-main          { margin-left: 0 !important; }
+  /* Inner content wrapper: compact padding + top clearance for hamburger */
+  .admin-content       { padding: 72px 16px 32px !important; }
+}
+
+/* ── Tablet (768–1023px) — mid breakpoint tweaks ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pg-hero  { padding: 110px 32px 64px; }
+  .pg-tabs  { padding: 0 32px; }
+  .pg-body  { padding: 48px 32px; }
+  .events-section { padding: 56px 24px; }
+  .footer-root    { padding: 48px 32px 28px; }
+}
